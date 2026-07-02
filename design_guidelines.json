@@ -1,0 +1,160 @@
+{
+  "theme": {
+    "mode": "light",
+    "archetype": "5 (Luxury - Old Money Tech)",
+    "description": "A premium, high-trust, luxury B2B aesthetic utilizing deep navy blue for authority, metallic gold for exclusivity, and ample white space for modern elegance. Designed to feel more premium than Apple or Stripe by mixing classic serif authority with cutting-edge tech layouts and glassmorphism.",
+    "colors": {
+      "background": {
+        "primary": "#FFFFFF",
+        "secondary": "#F8F9FA",
+        "navy_section": "#0A192F"
+      },
+      "brand": {
+        "primary": "#0A192F",
+        "accent_gold": "#D4AF37",
+        "accent_gold_light": "#F2E8C6",
+        "accent_gold_dark": "#AA8C2C"
+      },
+      "text": {
+        "primary_on_light": "#111827",
+        "secondary_on_light": "#4B5563",
+        "primary_on_dark": "#FFFFFF",
+        "secondary_on_dark": "#9CA3AF",
+        "gold_text": "#D4AF37"
+      },
+      "border": {
+        "light": "#E5E7EB",
+        "glass_light": "rgba(255,255,255,0.2)",
+        "glass_dark": "rgba(10,25,47,0.1)",
+        "gold": "#D4AF37"
+      }
+    },
+    "typography": {
+      "fonts": {
+        "heading": "Cormorant Garamond",
+        "body": "Outfit",
+        "mono": "JetBrains Mono"
+      },
+      "rules": {
+        "h1": "text-5xl md:text-6xl lg:text-7xl font-semibold tracking-tighter text-balance",
+        "h2": "text-3xl md:text-4xl lg:text-5xl font-medium tracking-tight text-balance",
+        "h3": "text-2xl md:text-3xl font-medium tracking-tight",
+        "body": "text-base md:text-lg text-secondary_on_light leading-relaxed font-light",
+        "overline": "text-xs md:text-sm font-semibold tracking-[0.2em] uppercase text-accent_gold",
+        "button": "text-sm font-medium tracking-wide uppercase"
+      }
+    },
+    "surfaces": {
+      "glassmorphism_light": "backdrop-blur-xl bg-white/70 border border-white/40 shadow-[0_8px_32px_rgba(0,0,0,0.08)]",
+      "glassmorphism_dark": "backdrop-blur-xl bg-[#0A192F]/80 border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.24)]",
+      "premium_card": "bg-white rounded-2xl border border-gray-100 shadow-[0_4px_24px_rgba(0,0,0,0.04)] hover:shadow-[0_12px_48px_rgba(10,25,47,0.08)] transition-all duration-300",
+      "gold_card": "bg-gradient-to-br from-[#0A192F] to-[#112240] rounded-2xl border border-[#D4AF37]/30 shadow-[0_8px_32px_rgba(212,175,55,0.15)] relative overflow-hidden"
+    }
+  },
+  "layout_blueprint": {
+    "Header": {
+      "style": "sticky top-0 z-50 glassmorphism_light",
+      "components": ["Logo (Text or SVG)", "Desktop Nav (Home, About, Brands, Strategic Partner, Projects, Gallery, Media, Testimonials, FAQ, Contact)", "Become Strategic Partner CTA (Solid Navy Button)"]
+    },
+    "Hero": {
+      "style": "relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-navy_section",
+      "background": "Full-screen video with bg-navy_section/60 overlay to ensure text readability",
+      "content": "Centered. Overline (TRUVYNEX PRIVATE LIMITED), H1 (Building The Future Through Innovation), Subheading, Button Group (Become Strategic Partner [Gold], Download Profile [Outline White], Watch Video [Text+Play Icon]). Animated scroll mouse at bottom."
+    },
+    "About": {
+      "style": "py-24 bg-white container mx-auto px-6",
+      "layout": "Grid 12-cols. Left 5-cols: Sticky Large H2 + Overline. Right 7-cols: Story, Mission, Vision, Values, Leadership. Asymmetric spacing."
+    },
+    "Trust": {
+      "style": "py-20 bg-secondary",
+      "layout": "Bento Grid (Mode A: Tetris Grid). 8 premium cards representing Trust badges (Private Limited, Startup India, etc.). Mix of squares and wide rectangles. Icons from lucide-react."
+    },
+    "Brands": {
+      "style": "py-24 bg-white",
+      "layout": "3 large, highly padded cards (p-12). Layout: Stacked diagonally or side-by-side with staggered top margins. Brands: HELP24, HealMe, NexAILab. Each card has a subtle gold hover effect."
+    },
+    "Strategic_Partnership": {
+      "style": "py-24 bg-navy_section text-white",
+      "layout": "Left text (Why partner with us) + Right grid of benefits (Exclusive Territory, Tech Support, etc.). Use glassmorphism_dark for benefit cards."
+    },
+    "Investment": {
+      "style": "py-24 bg-white",
+      "layout": "Horizontal scroll or tightly packed flex wrap. Tiers: ₹3L to ₹25L. Highest tiers use 'gold_card' style with 'Tracing Beam' active border effect."
+    },
+    "Projects_Gallery": {
+      "style": "py-24 bg-secondary",
+      "layout": "Masonry grid or Bento grid. Images trigger a framer-motion popup modal/lightbox on click."
+    },
+    "Media_Center": {
+      "style": "py-24 bg-white",
+      "layout": "Carousel or grid of video thumbnails. Click opens an embedded YouTube player in a glassmorphic modal."
+    },
+    "Testimonials": {
+      "style": "py-24 bg-navy_section text-white",
+      "layout": "Large typographic quotes (Cormorant Garamond) floating over dark background, accompanied by Google Rating stars (Gold)."
+    },
+    "FAQ_Contact": {
+      "style": "py-24 bg-white",
+      "layout": "2-column layout. Left: FAQ Accordion (Shadcn). Right: Lead Capture Form (Shadcn customized, inside a premium_card)."
+    },
+    "Footer": {
+      "style": "py-16 bg-navy_section text-white border-t border-white/10",
+      "layout": "Multi-column links, legal text (CIN, GST, PAN, TAN, DPIIT) at the bottom."
+    }
+  },
+  "media_assets": {
+    "hero_video": "https://assets.mixkit.co/videos/preview/mixkit-business-people-walking-in-a-modern-building-4266-large.mp4",
+    "gallery_images": [
+      {
+        "category": "Corporate Meetings",
+        "url": "https://images.pexels.com/photos/8761299/pexels-photo-8761299.jpeg",
+        "alt": "Modern corporate meeting room with presentation setup"
+      },
+      {
+        "category": "AI Robotics Lab",
+        "url": "https://images.unsplash.com/photo-1655393001768-d946c97d6fd1?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NjV8MHwxfHNlYXJjaHwxfHxmdXR1cmlzdGljJTIwYWklMjByb2JvdGljcyUyMGxhYnxlbnwwfHx8fDE3ODIzNzUxODV8MA&ixlib=rb-4.1.0&q=85",
+        "alt": "Futuristic white robotic arm in display showroom"
+      },
+      {
+        "category": "Medical Clinic",
+        "url": "https://images.pexels.com/photos/7789616/pexels-photo-7789616.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "alt": "Minimalist modern medical examination room"
+      },
+      {
+        "category": "EdTech & Training",
+        "url": "https://images.pexels.com/photos/8423020/pexels-photo-8423020.jpeg",
+        "alt": "Teacher interacting with students in a modern classroom"
+      },
+      {
+        "category": "Corporate Events",
+        "url": "https://images.pexels.com/photos/29708240/pexels-photo-29708240.jpeg",
+        "alt": "Stage setup ready for a corporate presentation"
+      },
+      {
+        "category": "Healthcare Innovation",
+        "url": "https://images.pexels.com/photos/7789603/pexels-photo-7789603.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "alt": "Contemporary medical office interior"
+      }
+    ]
+  },
+  "animation_guidelines": {
+    "engine": "framer-motion + gsap (for complex scroll triggers)",
+    "rules": {
+      "entrance": "Use staggered fade-up (y: 20, opacity: 0) for lists and grids. Duration 0.6s, ease: 'easeOut'",
+      "hover": "Scale up slightly (1.02) and increase shadow for cards.",
+      "scroll": "Parallax effect on hero background. Sections should reveal smoothly as they enter the viewport."
+    }
+  },
+  "testing_attributes": {
+    "rules": "All interactive elements (buttons, links, form inputs) must have data-testid attributes formatted as kebab-case based on their role.",
+    "examples": [
+      "data-testid='nav-strategic-partner-button'",
+      "data-testid='hero-cta-button'",
+      "data-testid='contact-form-submit'"
+    ]
+  },
+  "tech_stack_recommendations": {
+    "icons": "lucide-react for sharp, consistent line icons.",
+    "components": "shadcn/ui for Form, Accordion, Dialog (customized for luxury feel without borders/default shadows)."
+  }
+}
