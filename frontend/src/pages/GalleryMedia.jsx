@@ -96,6 +96,12 @@ export function GallerySection() {
 
 /* --------------- MEDIA --------------- */
 export function MediaSection({ activeVideo, setActiveVideo }) {
+  useEffect(() => {
+    if (!activeVideo) return;
+    const onKey = (e) => { if (e.key === "Escape") setActiveVideo(null); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [activeVideo, setActiveVideo]);
   return (
     <section id="media" className="relative py-24 md:py-32 bg-white" data-testid="media-section">
       <div className="mx-auto max-w-7xl px-6">

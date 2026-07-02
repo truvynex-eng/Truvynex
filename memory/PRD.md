@@ -31,11 +31,25 @@ Premium single-page landing for TRUVYNEX PRIVATE LIMITED to generate Strategic P
 - ✅ Testing: iteration_1 backend 5/5, iteration_2 backend 6/6 + frontend 100%, iteration_3 backend 9/9 + frontend 100% after empty-email fix.
 
 ## Backlog (P1)
-- Replace hero video with client-provided MP4/YouTube link (currently Mixkit corporate placeholder).
-- Replace corporate video YouTube ID with real presentation video.
-- Replace media-center YouTube IDs with real ones (currently placeholder).
-- Add real Meta Pixel ID + GA Measurement ID in `public/index.html`.
-- Provide real Company Profile PDF URL and either wire to enquiry-then-download or direct download (currently opens enquiry modal per user rule).
+- Replace `/founder-photo.jpg` with real founder headshot (any resolution — layout is fixed 4:5).
+- Replace `/truvynex-company-profile.pdf` with the real Company Profile PDF (same path, no code change).
+- Set real IDs in `/app/frontend/.env`:
+  - `REACT_APP_META_PIXEL_ID=<pixel-id>`
+  - `REACT_APP_GA_MEASUREMENT_ID=G-XXXXXXXXXX`
+- Set backend env for server-side Meta Conversion API:
+  - `META_PIXEL_ID=<pixel-id>` and `META_CONVERSION_API_TOKEN=<capi-token>` in `/app/backend/.env`
+- Replace hero video with client-provided MP4 or YouTube link (currently Mixkit corporate placeholder).
+
+## Deployment Ready
+- ✅ SEO — full meta tags, Schema.org Organization + WebSite JSON-LD, canonical, robots meta
+- ✅ Open Graph + Twitter Card
+- ✅ `robots.txt` (points to /sitemap.xml)
+- ✅ `sitemap.xml`
+- ✅ `favicon.svg` + `manifest.json`
+- ✅ Lazy loading on YouTube iframe + Google Map + all `<img>` tags
+- ✅ Meta Pixel + Google Analytics — env-driven loader (`/src/pages/Analytics.jsx`), zero requests when env is placeholder
+- ✅ Meta Conversion API — server-side stub in `_send_meta_capi_lead`, silently no-ops until token set
+- ✅ trackLead() fires fbq('Lead') + gtag('generate_lead') on successful submit
 
 ## Backlog (P2)
 - WhatsApp number rotation / A-B routing to multiple consultants.
