@@ -171,6 +171,7 @@ export function MediaSection({ activeVideo, setActiveVideo }) {
                 src={`https://www.youtube.com/embed/${activeVideo.id}?autoplay=1&rel=0`}
                 allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
+                loading="lazy"
                 className="w-full h-full"
               />
               <button

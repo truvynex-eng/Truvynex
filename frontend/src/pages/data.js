@@ -234,7 +234,8 @@ export const PROJECTS = [
 export const FOUNDER = {
   name: "The Founder",
   title: "Founder & Managing Director, TRUVYNEX PRIVATE LIMITED",
-  photo: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=900&q=80&auto=format&fit=crop",
+  // Replaceable — drop your final founder photo at /app/frontend/public/founder-photo.jpg (any resolution; layout is fixed 4:5 aspect ratio)
+  photo: "/founder-photo.jpg",
   paragraphs: [
     "When we started Truvynex in 2022, our conviction was simple — the next decade of Indian growth will be built not in the metros, but in the tier-2 and tier-3 cities where ambitious business owners are ready to build tomorrow's healthcare, artificial intelligence and education ecosystems.",
     "Truvynex Private Limited is a technology-driven, Startup India recognised (DPIIT DIPP233112) enterprise. We have spent four years quietly building three flagship brands — HELP24, HealMe Micro Clinic and NexAILab — and refining an operating system that our Strategic Working Partners can adopt from day one.",

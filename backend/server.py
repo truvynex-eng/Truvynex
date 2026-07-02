@@ -21,11 +21,13 @@ client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
 # Emergent Email (managed Resend)
-EMAIL_BASE_URL = "https://proxy.dev.emergentagent.com"
+EMAIL_BASE_URL = "https://integrations.emergentagent.com"
 EMAIL_KEY = os.environ.get("EMERGENT_EMAIL_KEY")
 EMAIL_FROM_NAME = os.environ.get("EMAIL_FROM_NAME", "TRUVYNEX PRIVATE LIMITED")
 LEAD_EMAIL = os.environ.get("LEAD_NOTIFICATION_EMAIL", "truvynex@gmail.com")
 WHATSAPP_NUMBER = os.environ.get("WHATSAPP_NUMBER", "919977770033")
+META_PIXEL_ID = os.environ.get("META_PIXEL_ID", "YOUR_PIXEL_ID")
+META_CONVERSION_API_TOKEN = os.environ.get("META_CONVERSION_API_TOKEN", "YOUR_CAPI_TOKEN")
 
 app = FastAPI(title="TRUVYNEX Landing API")
 api_router = APIRouter(prefix="/api")
@@ -156,6 +158,53 @@ async def _send_lead_email(lead: Lead) -> bool:
         return False
 
 
+async def _send_meta_capi_lead(lead: Lead) -> bool:
+    """Send a server-side Meta Conversion API 'Lead' event. Requires
+    META_PIXEL_ID + META_CONVERSION_API_TOKEN. Silently no-ops if either
+    is still the placeholder value."""
+    if not META_PIXEL_ID or META_PIXEL_ID == "YOUR_PIXEL_ID":
+        return False
+    if not META_CONVERSION_API_TOKEN or META_CONVERSION_API_TOKEN == "YOUR_CAPI_TOKEN":
+        return False
+    import hashlib
+    def _sha(v: str) -> str:
+        return hashlib.sha256(v.strip().lower().encode()).hexdigest()
+    payload = {
+        "data": [{
+            "event_name": "Lead",
+            "event_time": int(lead.created_at.timestamp()),
+            "action_source": "website",
+            "event_source_url": "https://truvynex.com/",
+            "user_data": {
+                "ph": [_sha(lead.phone)] if lead.phone else [],
+                "em": [_sha(lead.email)] if lead.email else [],
+                "ct": [_sha(lead.city)] if lead.city else [],
+                "country": [_sha("in")],
+            },
+            "custom_data": {
+                "content_name": "Strategic Partner Enquiry",
+                "value": 1,
+                "currency": "INR",
+                "investment": lead.investment,
+                "interest": lead.interest,
+                "occupation": lead.occupation or lead.profession,
+            },
+        }],
+    }
+    try:
+        async with httpx.AsyncClient(timeout=15) as c:
+            r = await c.post(
+                f"https://graph.facebook.com/v20.0/{META_PIXEL_ID}/events",
+                params={"access_token": META_CONVERSION_API_TOKEN},
+                json=payload,
+            )
+        r.raise_for_status()
+        return True
+    except Exception as e:
+        logging.error(f"Meta CAPI send error: {e}")
+        return False
+
+
 def _build_whatsapp_url(lead: Lead) -> str:
     from urllib.parse import quote
     text = (
@@ -211,6 +260,12 @@ async def create_lead(payload: LeadCreate):
     if sent:
         await db.leads.update_one({"id": lead.id}, {"$set": {"email_sent": True}})
         lead.email_sent = True
+
+    # Fire Meta Conversion API (server-side) — non-blocking on failure
+    try:
+        await _send_meta_capi_lead(lead)
+    except Exception:
+        pass
 
     return {
         "status": "success",

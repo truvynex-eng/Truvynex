@@ -1,0 +1,11 @@
+{
+  "short_name": "Truvynex",
+  "name": "TRUVYNEX PRIVATE LIMITED",
+  "icons": [
+    { "src": "favicon.svg", "type": "image/svg+xml", "sizes": "any", "purpose": "any" }
+  ],
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#0A192F",
+  "background_color": "#ffffff"
+}

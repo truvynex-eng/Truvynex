@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { INVESTMENT_OPTIONS, PLANNING_OPTIONS, INTEREST_OPTIONS, OCCUPATION_OPTIONS, COMPANY } from "./data";
+import { trackLead } from "./Analytics";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
@@ -198,6 +199,7 @@ function MainForm({ eligibility, source, onBack, onClose, onSuccess }) {
       payload.agreement = !!form.agreement;
       const res = await axios.post(`${API}/leads`, payload);
       if (res.data?.status === "success") {
+        trackLead({ investment: eligibility.investment, occupation: eligibility.occupation, interest: form.interest, source });
         toast.success("Enquiry received. Downloading Company Profile & opening WhatsApp…");
         // 1) Auto-download company profile PDF
         try {

@@ -1,0 +1,45 @@
+{
+  "summary": "Iteration 4 FINAL production readiness sweep complete. Backend + static assets + SEO: 23/23 pytest passed (health, empty-email regression, invalid-email 422, 4x missing-required 422, list-leads, full-payload w/ occupation, required-only, robots.txt w/ correct Sitemap directive, sitemap.xml XML valid, favicon.svg, manifest.json, founder-photo.jpg, truvynex-company-profile.pdf served with content-type=pdf, Schema.org JSON-LD contains CIN/GSTIN/PAN/TAN/DPIIT, OG tags, Twitter Card summary_large_image, canonical link, robots meta index,follow, NO fbq/gtag scripts hardcoded, 919977770033 NOT in served HTML). Frontend Playwright: page loads with 0 console errors and 0 page errors, founder-photo.jpg dynamically served in founder-section, 6 project cards, 3 media videos w/ lazy iframes, Google Reviews buttons link to share.google URL, 15 FAQ items, contact-map iframe loading=lazy, ZERO third-party requests to connect.facebook.net or googletagmanager.com/gtag/js (placeholder env correctly suppresses analytics). HAPPY PATH VERIFIED end-to-end: header-cta-button opens enquiry-modal at eligibility-step, defaults advance to form, filled name/phone/city/address, LEFT EMAIL BLANK, agreement pre-checked, submit -> POST /api/leads -> 200 {status:'success', whatsapp_url containing 919977770033}, enquiry-success card shown, WhatsApp new tab opens with phone=919977770033 in URL, 919977770033 NOT present anywhere in visible DOM text or DOM outerHTML, no console errors during trackLead call (guarded). Empty-email 422 bug from iteration 3 is FIXED via backend @field_validator pre-validator + frontend payload pruning.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {
+        "component": "MediaSection modal",
+        "issue": "Media modal does NOT close on Escape key. Backdrop click closes it. Close button (data-testid='media-modal-close') closes it. But there is no keydown listener on the component so Escape has no effect. Iteration 4 spec requires all three close paths. Add a useEffect that binds keydown Escape -> setActiveVideo(null) when activeVideo is truthy.",
+        "selector": "[data-testid='media-modal']",
+        "priority": "MEDIUM"
+      }
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "OPTIONAL/MEDIUM: In /app/frontend/src/pages/GalleryMedia.jsx MediaSection, add a useEffect(() => { if(!activeVideo) return; const h = (e) => { if(e.key === 'Escape') setActiveVideo(null); }; window.addEventListener('keydown', h); return () => window.removeEventListener('keydown', h); }, [activeVideo, setActiveVideo]); so Escape closes the video popup as required by the iteration 4 spec.",
+    "OPTIONAL/LOW: server.py still uses deprecated @app.on_event('shutdown'); migrate to FastAPI lifespan handlers (non-blocking, no functional impact)."
+  ],
+  "critical_code_review_comments": [
+    "server.py LeadCreate now has @field_validator('email', mode='before') mapping empty string -> None. This resolves the iteration 3 blocker cleanly.",
+    "_send_meta_capi_lead correctly no-ops when META_PIXEL_ID or META_CONVERSION_API_TOKEN is placeholder — POST /api/leads with placeholder token returns 200 without side effects (verified live: email_sent=True, whatsapp_url present).",
+    "Analytics.jsx conditional loader correctly suppresses fbq and gtag scripts when REACT_APP_META_PIXEL_ID / REACT_APP_GA_MEASUREMENT_ID are still 'YOUR_PIXEL_ID' / 'YOUR_GA_ID' — verified by 0 outbound requests to connect.facebook.net / googletagmanager.com and 0 references in served HTML.",
+    "EnquiryModal.jsx submit() properly prunes empty optional fields before POST (verified: form works even when email is left blank) and calls trackLead() inside guarded try/catch.",
+    "public/index.html contains Schema.org Organization JSON-LD with all legal IDs (CIN/GSTIN/PAN/TAN/DPIIT), OG tags, Twitter summary_large_image, canonical, robots index,follow — all SEO items validated.",
+    "MediaSection modal Escape key handler missing — see action item above."
+  ],
+  "updated_files": [
+    "/app/backend/tests/backend_test.py"
+  ],
+  "success_rate": {"backend": "100% (23/23 pytest incl. static assets + SEO)", "frontend": "~97% (only Escape-close on media modal missing; all other flows incl. empty-email happy path pass end-to-end)"},
+  "test_credentials": "N/A (no auth on this landing app)",
+  "seed_data_creation": "MongoDB `leads` collection now contains TEST_Iter4 Full Lead, TEST_Iter4 ReqOnly, TEST_Iter4 EmptyEmail (pytest), and TEST_Iter4 EmptyEmail HP (Playwright). Full-payload record confirmed to persist occupation='Doctor', planning='Within 30 Days', interest='General Enquiry'.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Iteration 4 sweep is production-ready. All backend + static + SEO tests pass (23/23). Empty-email regression is fixed. Meta Pixel and GA remain OFF because env is still placeholder (as intended). Meta CAPI server-side stub is no-op silent. Only remaining nit: Media modal does not close on Escape (backdrop click and close button both work). WhatsApp destination 919977770033 is server-only (never appears in served HTML nor in visible DOM after form submit). Regression file: /app/backend/tests/backend_test.py — run with `REACT_APP_BACKEND_URL=... pytest`.",
+  "rca of the issue": "Media Modal Escape close: /app/frontend/src/pages/GalleryMedia.jsx MediaSection renders the modal via AnimatePresence with onClick=backdrop-close and a close button. No keydown listener is registered for the Escape key. Fix: add useEffect that attaches a window keydown listener while activeVideo is truthy, invoking setActiveVideo(null) on 'Escape'. Backdrop and close-button paths already work as required."
+}

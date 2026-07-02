@@ -9,6 +9,7 @@ import { ProjectsSection, FounderSection } from "./Part3Sections";
 import { MediaSection, TestimonialsSection } from "./GalleryMedia";
 import { FaqSection, ContactSection, Footer } from "./ContactFooter";
 import { EnquiryProvider, useEnquiry } from "./EnquiryModal";
+import Analytics from "./Analytics";
 import { COMPANY } from "./data";
 
 function LandingInner() {
@@ -26,6 +27,7 @@ function LandingInner() {
 
   return (
     <div className="relative bg-white text-[#0A192F] font-sans" data-testid="landing-page">
+      <Analytics />
       <Header onCtaClick={openWith("header")} />
 
       <main>
