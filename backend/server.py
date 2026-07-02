@@ -6,7 +6,7 @@ import os
 import logging
 import httpx
 from pathlib import Path
-from pydantic import BaseModel, Field, ConfigDict, EmailStr
+from pydantic import BaseModel, Field, ConfigDict, EmailStr, field_validator
 from typing import List, Optional
 import uuid
 from datetime import datetime, timezone
@@ -58,6 +58,15 @@ class LeadCreate(BaseModel):
     message: Optional[str] = Field(default="", max_length=2000)
     agreement: bool = True
     source: Optional[str] = Field(default="landing")
+
+    @field_validator("email", mode="before")
+    @classmethod
+    def _empty_email_to_none(cls, v):
+        if v is None:
+            return None
+        if isinstance(v, str) and v.strip() == "":
+            return None
+        return v
 
 
 class Lead(BaseModel):

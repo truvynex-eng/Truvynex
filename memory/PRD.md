@@ -18,14 +18,17 @@ Premium single-page landing for TRUVYNEX PRIVATE LIMITED to generate Strategic P
 - Frontend: React 19, Tailwind, Framer Motion, shadcn/ui (Accordion, Select, Checkbox, Input, Textarea, Label), Sonner toasts, lucide-react icons. Fonts: Cormorant Garamond + Outfit.
 
 ## Implemented (2025-12)
-- ✅ Backend `/api/leads` POST/GET with expanded schema (name, phone, email, city, address, profession, company, investment, planning, interest, message, agreement, source). Response includes `whatsapp_url` and `email_sent` flag.
-- ✅ Emergent Resend integration (HTML email to truvynex@gmail.com on new lead).
-- ✅ Hidden WhatsApp number in `.env` (WHATSAPP_NUMBER=919977770033). Backend builds `wa.me` URL with pre-filled formatted message.
-- ✅ Global `EnquiryProvider` React context; single glassmorphic modal reused by ALL CTAs (Header, Hero primary + Download Profile, Why Choose, Investment tiers, Partnership section, Brands, FAQ, Contact, Footer, Floating WhatsApp).
-- ✅ Sections built: Hero (video BG), About, Trust bento (8 cards), Why Choose (10 cards), Brands (HELP24/HealMe/NexAILab), Strategic Partnership (8 benefits), Investment (7 tiers ₹3L–₹25L, ₹15L featured), Journey timeline (7 milestones), Gallery masonry with lightbox, Media Center YouTube modal, Testimonials, Google Reviews (6 cards), FAQ (15 items shadcn accordion), Contact with embedded Google Map + Call/Email buttons, Legal footer.
-- ✅ SEO: Meta tags, Open Graph, Twitter Card, JSON-LD Organization schema, canonical URL. Meta Pixel + GA snippets commented in `public/index.html` ready to activate with IDs.
-- ✅ data-testid coverage across all interactive elements.
-- ✅ Testing agent iteration 1: backend 5/5, frontend ~95%. Iteration 2: backend 6/6, frontend 100% critical.
+- ✅ Backend `/api/leads` POST/GET with expanded schema including `occupation`. Empty-string email is normalised to `None` via Pydantic pre-validator (fix from iteration_3 test). Response includes `whatsapp_url` and `email_sent`.
+- ✅ Emergent Resend integration for email notifications to truvynex@gmail.com.
+- ✅ Hidden WhatsApp `919977770033` in `.env`, never in DOM. Backend builds `wa.me` URL with formatted enquiry message.
+- ✅ **Smart Eligibility Checker** (2-step modal): Step 1 asks Investment / Occupation / Planning → Step 2 opens Main Enquiry Form pre-filled with those answers as summary chips.
+- ✅ Every CTA (Header, Hero primary + Watch Corporate Video + Download Company Profile, Why Choose, Brands Learn More + Business Opportunity, Investment tiers, Partnership, Projects Learn More, Founder Partner With Us, FAQ, Contact, Footer, Floating Book Consultation, Floating WhatsApp) opens the eligibility popup. Only floating "Call Now" is a native `tel:` link.
+- ✅ On submit: MongoDB write + email notification + **auto-download `/truvynex-company-profile.pdf`** + **open WhatsApp** in a new tab with formatted enquiry message.
+- ✅ Sections: Hero, About, Trust, **Why Choose (10 glass cards)**, Brands (3 cards w/ Watch Video + Learn More + Business Opportunity), Strategic Partnership, Investment tiers (₹3L–₹25L), Journey timeline, **Real Projects (6 cards, no Gallery)**, **Founder Message (photo + quote + signature)**, Media Center (3 REAL YouTube videos: B8PyJmRqx00, XtunCRx-1vQ, qrVidGDFsgM), Testimonials, **Google Reviews (Google logo + 4.9/5 + View All / Write A Review buttons linking to share.google/vsBvq7jgOP9Qau6lX)**, FAQ (15 questions), Contact with embedded Google Map, Footer with legal IDs.
+- ✅ Floating dock (bottom-right): Call Now (tel:), Book Consultation (opens enquiry), WhatsApp "Chat With Consultant" (opens enquiry — never opens WhatsApp directly).
+- ✅ SEO: Meta tags, Open Graph, Twitter Card, JSON-LD Organization schema. Meta Pixel + GA snippets commented in `public/index.html` ready to activate.
+- ✅ Media modal: Escape key + backdrop click both close.
+- ✅ Testing: iteration_1 backend 5/5, iteration_2 backend 6/6 + frontend 100%, iteration_3 backend 9/9 + frontend 100% after empty-email fix.
 
 ## Backlog (P1)
 - Replace hero video with client-provided MP4/YouTube link (currently Mixkit corporate placeholder).

@@ -188,6 +188,14 @@ function MainForm({ eligibility, source, onBack, onClose, onSuccess }) {
         profession: eligibility.occupation, // backend uses profession for compat
         source,
       };
+      // Prune empty optional fields to avoid backend validation errors
+      Object.keys(payload).forEach((k) => {
+        if (payload[k] === "" || payload[k] === null || payload[k] === undefined) delete payload[k];
+      });
+      // Ensure required fields (in case pruning removed them via typo)
+      payload.name = form.name; payload.phone = form.phone; payload.city = form.city; payload.address = form.address;
+      payload.investment = eligibility.investment;
+      payload.agreement = !!form.agreement;
       const res = await axios.post(`${API}/leads`, payload);
       if (res.data?.status === "success") {
         toast.success("Enquiry received. Downloading Company Profile & opening WhatsApp…");

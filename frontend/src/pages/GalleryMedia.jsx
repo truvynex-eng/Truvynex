@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Play, X, Star, Quote } from "lucide-react";
 import { GALLERY, MEDIA_VIDEOS, TESTIMONIALS } from "./data";
