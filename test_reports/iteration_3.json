@@ -1,0 +1,57 @@
+{
+  "summary": "Iteration 3 testing complete. Backend 9/9 pytest passed (health, full-payload with occupation, required-only, 4x missing-field 422s, list persists occupation, PDF endpoint 200). Frontend: nav labels updated (no Gallery), Projects section w/ 6 cards, Founder section + CTA, Media Center 3 videos + popup, Google Reviews buttons w/ share.google URL, WhyChoose 10 cards, Brands (learn/opportunity/watch) 3x3 = all present, all 15 CTAs open eligibility-step, floating-call is tel: link, mobile viewport dock visible & modal opens. WhatsApp new tab opens with 919977770033 and the number is NEVER present in visible DOM/HTML. FOUND CRITICAL BUG: submitting the form with empty email causes backend 422 (EmailStr rejects empty string). Happy path works only when a valid email is filled.",
+  "backend_issues": {
+    "critical": [
+      {
+        "endpoint": "POST /api/leads",
+        "issue": "Backend LeadCreate.email is Optional[EmailStr] but frontend always sends email='' (empty string) when field is left blank. Pydantic EmailStr fails empty string -> 422 'value is not a valid email address'. Real users will hit this since email is documented as optional. Reproduced live: NET POST /api/leads -> 422 detail=[{loc:['body','email'], msg: 'An email address must have an @-sign.'}]",
+        "priority": "CRITICAL"
+      }
+    ],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {
+        "component": "MediaModal",
+        "issue": "media-modal does not close on Escape key or backdrop click. Only an internal button (with aria-label including 'close') closes it. Also missing data-testid='media-close' on that button.",
+        "selector": "[data-testid='media-modal']",
+        "priority": "MEDIUM"
+      }
+    ],
+    "integration_issues": [
+      {
+        "flow": "Enquiry submit with blank email",
+        "issue": "Even though email is optional, MainForm.submit() always spreads form (email='') into payload. Backend rejects '' as invalid EmailStr. Fix in frontend: build payload without email key (or =null) when form.email is empty. Alternative backend fix: coerce '' -> None via @field_validator or use `email: Optional[EmailStr] = None` combined with pre-validator that maps '' to None.",
+        "affected_selectors": ["[data-testid='enquiry-submit']", "[data-testid='enquiry-email']"]
+      }
+    ],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "PRIMARY: Fix empty-email 422 bug. Cleanest fix in /app/frontend/src/pages/EnquiryModal.jsx submit(): before axios.post, do `const payload = {...form, ...}; if(!payload.email) delete payload.email;`. Alternatively add a Pydantic pre-validator in server.py LeadCreate that maps '' -> None for email.",
+    "SECONDARY: Add Escape/backdrop close handler to media-modal and add data-testid='media-close' to the close button in /app/frontend/src/pages/GalleryMedia.jsx (MediaSection).",
+    "OPTIONAL: Footer literal 'Innovation Since 2022' not found in footer.innerText (may live in About section only). Consider mirroring the tagline into the footer if the spec requires it there."
+  ],
+  "critical_code_review_comments": [
+    "server.py LeadCreate.email: Optional[EmailStr] does not accept empty string; needs a pre-validator converting '' to None to be resilient to blank optional email inputs from the client.",
+    "EnquiryModal.jsx submit() spreads form into payload without pruning empty string values — leads to server 422 on optional fields typed as EmailStr. Sanitize payload before POST.",
+    "MediaModal lacks Escape/backdrop close and a data-testid on close button — accessibility & testability gap.",
+    "server.py still uses deprecated FastAPI @app.on_event('shutdown'); migrate to lifespan handlers (non-blocking).",
+    "backend_test.py previously hard-coded a default URL; refactored to fail fast if REACT_APP_BACKEND_URL is not exported."
+  ],
+  "updated_files": [
+    "/app/backend/tests/backend_test.py"
+  ],
+  "success_rate": {"backend": "100% (9/9 pytest)", "frontend": "~90% — all sections/CTAs pass; happy-path submit fails only because of the empty-email bug"},
+  "test_credentials": "N/A (no auth on this app)",
+  "seed_data_creation": "Via pytest: TEST_Iter3 Full Lead, TEST_Iter3 ReqOnly. Via Playwright happy-path: TEST PW Iter3 v3 (with email iter3v3@example.com). All stored in MongoDB `leads` collection. Full-payload lead confirms occupation='Doctor', planning='Within 30 Days', interest='General Enquiry' persist correctly.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Backend regression file: /app/backend/tests/backend_test.py (9 tests, run with `REACT_APP_BACKEND_URL=... pytest`). All 15 tested CTAs open eligibility-step; floating-call is tel: link only. WhatsApp opens as new tab pointing to api.whatsapp.com/send/?phone=919977770033... (wa.me redirects). Number 919977770033 is absent from body innerText AND innerHTML — verified. Empty-email 422 bug is the only blocker for the primary happy path — retest after main agent fixes.",
+  "rca of the issue": "Empty-email 422: EnquiryModal.jsx line ~184 spreads `...form` into the payload where form.email defaults to '' (empty string). Pydantic V2 EmailStr treats '' as an invalid email and returns 422. Reproduction: open any CTA -> Check Eligibility -> fill name/phone/city/address but leave email blank -> click Submit Enquiry. Network shows POST /api/leads -> 422. Mitigation options: (1) frontend prune empty email before POST, (2) backend add a `@field_validator('email', mode='before')` that returns None for empty string, (3) change type to `Optional[str]` and validate email format manually."
+}

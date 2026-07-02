@@ -115,7 +115,7 @@ export function TrustSection() {
 }
 
 /* --------------- BRANDS --------------- */
-export function BrandsSection({ onCtaClick }) {
+export function BrandsSection({ onCtaClick, onWatchVideo }) {
   return (
     <section id="brands" className="relative py-24 md:py-32 bg-white" data-testid="brands-section">
       <div className="mx-auto max-w-7xl px-6">
@@ -125,7 +125,7 @@ export function BrandsSection({ onCtaClick }) {
             Three ventures. <span className="italic gold-gradient-text">One conviction.</span>
           </h2>
           <p className="mt-5 text-[#4B5563] text-lg font-light max-w-2xl">
-            Each brand is designed to be a category-defining business in its city — with a shared spine of technology, training and trust.
+            Each brand is designed to be a category-defining business in its city — sharing a common backbone of technology, training and trust.
           </p>
         </div>
 
@@ -138,28 +138,42 @@ export function BrandsSection({ onCtaClick }) {
               initial="hidden"
               whileInView="show"
               viewport={{ once: true, amount: 0.2 }}
-              className={`relative rounded-3xl overflow-hidden card-premium ${i === 1 ? "lg:translate-y-6" : ""}`}
+              className={`relative rounded-3xl overflow-hidden card-premium flex flex-col ${i === 1 ? "lg:translate-y-6" : ""}`}
               data-testid={`brand-card-${b.id}`}
             >
-              <div className="relative h-56 overflow-hidden">
+              <div className="relative h-60 overflow-hidden">
                 <img src={b.image} alt={b.name} className="w-full h-full object-cover transition-transform duration-[1200ms] hover:scale-[1.06]" loading="lazy" />
                 <div className={`absolute inset-0 bg-gradient-to-t ${b.accent} opacity-70`} />
                 <div className="absolute top-4 left-4 text-[10px] tracking-[0.28em] uppercase text-gold">Brand · 0{i + 1}</div>
+                {b.video && (
+                  <button
+                    onClick={() => onWatchVideo && onWatchVideo(b.video)}
+                    className="absolute bottom-4 right-4 rounded-full bg-white/95 text-[#0A192F] px-3 py-1.5 text-[11px] font-semibold tracking-[0.16em] uppercase inline-flex items-center gap-1.5 hover:bg-gold"
+                    data-testid={`brand-watch-${b.id}`}
+                  >
+                    <PlayIcon /> Watch Video
+                  </button>
+                )}
               </div>
-              <div className="p-7">
+              <div className="p-7 flex-1 flex flex-col">
                 <div className="font-display text-3xl text-[#0A192F] leading-tight">{b.name}</div>
                 <div className="text-[#AA8C2C] text-sm tracking-[0.14em] uppercase mt-1">{b.subtitle}</div>
-                <div className="mt-4 text-[#4B5563]">{b.tagline}</div>
+                <div className="mt-4 text-[#4B5563] leading-relaxed">{b.desc}</div>
                 <ul className="mt-5 space-y-2">
-                  {b.points.map((p) => (
-                    <li key={p} className="flex items-center gap-2.5 text-sm text-[#0A192F]/80">
+                  {b.features.map((p) => (
+                    <li key={p} className="flex items-center gap-2.5 text-sm text-[#0A192F]/85">
                       <Check className="w-4 h-4 text-[#AA8C2C]" /> {p}
                     </li>
                   ))}
                 </ul>
-                <button onClick={onCtaClick} className="mt-7 inline-flex items-center gap-2 text-sm font-semibold tracking-[0.14em] uppercase text-[#0A192F] hover:text-[#AA8C2C]" data-testid={`brand-learn-${b.id}`}>
-                  Learn More <ArrowUpRight className="w-4 h-4" />
-                </button>
+                <div className="mt-6 pt-6 border-t border-[#0A192F]/8 flex flex-wrap gap-2">
+                  <button onClick={onCtaClick} className="btn-outline-navy rounded-full px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.16em]" data-testid={`brand-learn-${b.id}`}>
+                    Learn More
+                  </button>
+                  <button onClick={onCtaClick} className="btn-gold rounded-full px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.16em]" data-testid={`brand-opportunity-${b.id}`}>
+                    Business Opportunity
+                  </button>
+                </div>
               </div>
             </motion.article>
           ))}
@@ -167,6 +181,10 @@ export function BrandsSection({ onCtaClick }) {
       </div>
     </section>
   );
+}
+
+function PlayIcon() {
+  return <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" className="inline-block"><path d="M8 5v14l11-7z"/></svg>;
 }
 
 /* --------------- STRATEGIC PARTNERSHIP --------------- */

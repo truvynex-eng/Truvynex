@@ -126,7 +126,7 @@ export function MediaSection({ activeVideo, setActiveVideo }) {
               data-testid={`media-video-${i}`}
             >
               <div className="relative aspect-video overflow-hidden">
-                <img src={v.thumb} alt={v.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <img src={v.thumb} alt={v.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" onError={(e) => { e.target.src = `https://img.youtube.com/vi/${v.id}/hqdefault.jpg`; }} />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0A192F]/80 to-transparent" />
                 <div className="absolute inset-0 grid place-items-center">
                   <span className="w-14 h-14 rounded-full bg-white/95 text-[#0A192F] grid place-items-center group-hover:scale-110 transition-transform">
@@ -139,7 +139,10 @@ export function MediaSection({ activeVideo, setActiveVideo }) {
               </div>
               <div className="p-5">
                 <div className="font-display text-xl text-[#0A192F] leading-tight">{v.title}</div>
-                <div className="mt-1 text-xs text-[#4B5563] tracking-wide">Watch on YouTube</div>
+                {v.desc && <p className="mt-2 text-sm text-[#4B5563] leading-relaxed line-clamp-3">{v.desc}</p>}
+                <div className="mt-3 inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.16em] uppercase text-[#0A192F] group-hover:text-[#AA8C2C]">
+                  <Play className="w-3 h-3 fill-current" /> Watch Video
+                </div>
               </div>
             </motion.button>
           ))}

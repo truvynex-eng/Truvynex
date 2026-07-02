@@ -50,6 +50,7 @@ class LeadCreate(BaseModel):
     city: str = Field(..., min_length=2, max_length=120)
     address: Optional[str] = Field(default="", max_length=500)
     profession: Optional[str] = Field(default="", max_length=120)
+    occupation: Optional[str] = Field(default="", max_length=60)
     company: Optional[str] = Field(default="", max_length=200)
     investment: str = Field(..., min_length=1, max_length=50)
     planning: Optional[str] = Field(default="", max_length=60)
@@ -68,6 +69,7 @@ class Lead(BaseModel):
     city: str
     address: str = ""
     profession: str = ""
+    occupation: str = ""
     company: str = ""
     investment: str
     planning: str = ""
@@ -96,8 +98,8 @@ def _build_lead_email_html(lead: Lead) -> str:
               <tr><td style="color:#6B7280;">Mobile</td><td style="color:#111827; font-weight:600;">{lead.phone}</td></tr>
               <tr><td style="color:#6B7280;">Email</td><td style="color:#111827; font-weight:600;">{lead.email or '—'}</td></tr>
               <tr><td style="color:#6B7280;">City</td><td style="color:#111827; font-weight:600;">{lead.city}</td></tr>
-              <tr><td style="color:#6B7280; vertical-align:top;">Address</td><td style="color:#111827;">{lead.address or '—'}</td></tr>
-              <tr><td style="color:#6B7280;">Profession</td><td style="color:#111827;">{lead.profession or '—'}</td></tr>
+              <tr><td style="color:#6B7280;">Address</td><td style="color:#111827;">{lead.address or '—'}</td></tr>
+              <tr><td style="color:#6B7280;">Occupation</td><td style="color:#111827;">{lead.occupation or lead.profession or '—'}</td></tr>
               <tr><td style="color:#6B7280;">Company</td><td style="color:#111827;">{lead.company or '—'}</td></tr>
               <tr><td style="color:#6B7280;">Investment</td><td style="color:#D4AF37; font-weight:700;">{lead.investment}</td></tr>
               <tr><td style="color:#6B7280;">Planning</td><td style="color:#111827;">{lead.planning or '—'}</td></tr>
@@ -154,13 +156,13 @@ def _build_whatsapp_url(lead: Lead) -> str:
         f"Email:\n{lead.email or '—'}\n\n"
         f"City:\n{lead.city}\n\n"
         f"Address:\n{lead.address or '—'}\n\n"
-        f"Profession:\n{lead.profession or '—'}\n\n"
+        f"Occupation:\n{lead.occupation or lead.profession or '—'}\n\n"
         f"Company:\n{lead.company or '—'}\n\n"
         f"Investment:\n{lead.investment}\n\n"
         f"Planning:\n{lead.planning or '—'}\n\n"
         f"Interested In:\n{lead.interest or '—'}\n\n"
         f"Message:\n{lead.message or '—'}\n\n"
-        "Source:\nOfficial TRUVYNEX Website"
+        "Submitted From:\nOfficial TRUVYNEX Website"
     )
     return f"https://wa.me/{WHATSAPP_NUMBER}?text={quote(text)}"
 

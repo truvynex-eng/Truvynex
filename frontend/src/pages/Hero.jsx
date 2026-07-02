@@ -92,7 +92,7 @@ export default function Hero({ onCtaClick, onWatchClick }) {
               <Download className="w-4 h-4" /> Download Company Profile
             </button>
             <button
-              onClick={onWatchClick}
+              onClick={onCtaClick}
               className="rounded-full text-white/85 hover:text-white px-3 py-2 text-sm font-medium tracking-wide inline-flex items-center gap-2 group"
               data-testid="hero-cta-watch"
             >

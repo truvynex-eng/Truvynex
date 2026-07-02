@@ -4,8 +4,9 @@ import { X } from "lucide-react";
 import Header from "./Header";
 import Hero from "./Hero";
 import { AboutSection, TrustSection, BrandsSection, PartnershipSection, InvestmentSection } from "./Sections";
-import { WhyChooseSection, JourneySection, GoogleReviewsSection, FloatingWhatsApp } from "./Part2Sections";
-import { GallerySection, MediaSection, TestimonialsSection } from "./GalleryMedia";
+import { WhyChooseSection, JourneySection, GoogleReviewsSection, FloatingDock } from "./Part2Sections";
+import { ProjectsSection, FounderSection } from "./Part3Sections";
+import { MediaSection, TestimonialsSection } from "./GalleryMedia";
 import { FaqSection, ContactSection, Footer } from "./ContactFooter";
 import { EnquiryProvider, useEnquiry } from "./EnquiryModal";
 import { COMPANY } from "./data";
@@ -15,11 +16,13 @@ function LandingInner() {
   const [activeVideo, setActiveVideo] = useState(null);
   const [heroVideoOpen, setHeroVideoOpen] = useState(false);
 
-  useEffect(() => {
-    document.title = `${COMPANY.name} — ${COMPANY.tagline}`;
-  }, []);
+  useEffect(() => { document.title = `${COMPANY.name} — ${COMPANY.tagline}`; }, []);
 
   const openWith = (label) => () => openEnquiry(label);
+
+  const openBrandVideo = (videoId) => {
+    setActiveVideo({ id: videoId, title: "Brand Video", type: "Brand" });
+  };
 
   return (
     <div className="relative bg-white text-[#0A192F] font-sans" data-testid="landing-page">
@@ -30,11 +33,12 @@ function LandingInner() {
         <AboutSection />
         <TrustSection />
         <WhyChooseSection onCtaClick={openWith("why-choose")} />
-        <BrandsSection onCtaClick={openWith("brands")} />
+        <BrandsSection onCtaClick={openWith("brands")} onWatchVideo={openBrandVideo} />
         <PartnershipSection onCtaClick={openWith("partnership")} />
         <InvestmentSection onCtaClick={openWith("investment")} />
         <JourneySection />
-        <GallerySection />
+        <ProjectsSection onCtaClick={openWith("projects")} />
+        <FounderSection onCtaClick={openWith("founder")} />
         <MediaSection activeVideo={activeVideo} setActiveVideo={setActiveVideo} />
         <TestimonialsSection />
         <GoogleReviewsSection />
@@ -43,7 +47,7 @@ function LandingInner() {
       </main>
 
       <Footer />
-      <FloatingWhatsApp onClick={openWith("whatsapp-floating")} />
+      <FloatingDock onEnquiry={openWith("floating-dock")} />
 
       {/* Hero corporate video modal */}
       <AnimatePresence>

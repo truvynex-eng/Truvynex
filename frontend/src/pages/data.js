@@ -20,19 +20,21 @@ export const COMPANY = {
     tan: "BPLT04710G",
     dpiit: "DIPP233112",
   },
-  profilePdf: "#", // replace with actual company profile PDF URL
-  corporateVideo: "https://www.youtube.com/embed/dQw4w9WgXcQ", // placeholder
+  profilePdf: "/truvynex-company-profile.pdf",
+  corporateVideo: "https://www.youtube.com/embed/B8PyJmRqx00", // Become a Strategic Working Partner
+  googleBusinessUrl: "https://share.google/vsBvq7jgOP9Qau6lX",
+  googleWriteReviewUrl: "https://share.google/vsBvq7jgOP9Qau6lX",
 };
 
 export const NAV_LINKS = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
   { label: "Brands", href: "#brands" },
-  { label: "Strategic Partner", href: "#partner" },
+  { label: "Partner", href: "#partner" },
   { label: "Projects", href: "#projects" },
-  { label: "Gallery", href: "#gallery" },
+  { label: "Founder", href: "#founder" },
   { label: "Media", href: "#media" },
-  { label: "Testimonials", href: "#testimonials" },
+  { label: "Reviews", href: "#google-reviews" },
   { label: "FAQ", href: "#faq" },
   { label: "Contact", href: "#contact" },
 ];
@@ -58,27 +60,33 @@ export const BRANDS = [
     id: "help24",
     name: "HELP24",
     subtitle: "Digital Healthcare Platform",
-    tagline: "Health Membership · Healthcare Technology",
-    points: ["Family health memberships", "Tele-consultation network", "Personal health record", "Preventive care journeys"],
-    image: "https://images.pexels.com/photos/7789603/pexels-photo-7789603.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    tagline: "Health Memberships · Tele-consultation · Preventive Care",
+    desc: "A digital front door for households — unlimited tele-consultations, discounted diagnostics, pharmacy and preventive care under one annual membership.",
+    features: ["Family health memberships", "Doctor tele-consultation network", "Discounted diagnostics & pharmacy"],
+    image: "https://images.pexels.com/photos/7089401/pexels-photo-7089401.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=900&w=1400",
+    video: "B8PyJmRqx00",
     accent: "from-[#0A192F] to-[#112240]",
   },
   {
     id: "healme",
     name: "HealMe Micro Clinic",
-    subtitle: "Diagnostics · Pharmacy · Doctor",
+    subtitle: "Diagnostics · Pharmacy · Doctor Consultation",
     tagline: "AI-Driven Neighbourhood Healthcare",
-    points: ["Micro clinics near you", "Integrated diagnostics", "In-clinic pharmacy", "Doctor consultation on demand"],
-    image: "https://images.pexels.com/photos/7789616/pexels-photo-7789616.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    desc: "Integrated neighbourhood micro-clinics with diagnostics, in-clinic pharmacy and on-demand doctor consultation — powered by an AI-driven operating platform.",
+    features: ["Neighbourhood micro clinics", "Integrated diagnostics & pharmacy", "AI-assisted triage & records"],
+    image: "https://images.pexels.com/photos/7789616/pexels-photo-7789616.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=900&w=1400",
+    video: "XtunCRx-1vQ",
     accent: "from-[#0A192F] to-[#1B2E4F]",
   },
   {
     id: "nexailab",
     name: "NexAILab",
-    subtitle: "AI · Robotics · Coding · Drone",
+    subtitle: "AI · Robotics · Coding · Drone · STREAM",
     tagline: "Future Skills for the Next Generation",
-    points: ["Artificial Intelligence labs", "Robotics & Drone programs", "Coding & STREAM curriculum", "School partnerships"],
-    image: "https://images.unsplash.com/photo-1655393001768-d946c97d6fd1?crop=entropy&cs=srgb&fm=jpg&w=1200&q=80",
+    desc: "Future-ready school programmes and public workshops in AI, robotics, drones, coding and STREAM — with trained mentors and hands-on labs.",
+    features: ["AI, Robotics, Coding & Drone", "School curriculum partnerships", "Trained mentors + labs"],
+    image: "https://images.unsplash.com/photo-1655393001768-d946c97d6fd1?crop=entropy&cs=srgb&fm=jpg&w=1400&q=80",
+    video: "qrVidGDFsgM",
     accent: "from-[#112240] to-[#0A192F]",
   },
 ];
@@ -116,10 +124,9 @@ export const GALLERY = [
 ];
 
 export const MEDIA_VIDEOS = [
-  { id: "dQw4w9WgXcQ", title: "Corporate Presentation", type: "Corporate", thumb: "https://images.pexels.com/photos/8761299/pexels-photo-8761299.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" },
-  { id: "dQw4w9WgXcQ", title: "Strategic Partner Programme", type: "Partnership", thumb: "https://images.pexels.com/photos/7789603/pexels-photo-7789603.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" },
-  { id: "dQw4w9WgXcQ", title: "HELP24 Product Walkthrough", type: "HELP24", thumb: "https://images.pexels.com/photos/7089401/pexels-photo-7089401.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" },
-  { id: "dQw4w9WgXcQ", title: "NexAILab Inside a Session", type: "NexAILab", thumb: "https://images.unsplash.com/photo-1655393001768-d946c97d6fd1?w=1200&q=80" },
+  { id: "B8PyJmRqx00", title: "Become a Strategic Working Partner", type: "Strategic Partner", desc: "Founder-led walkthrough of the Truvynex Strategic Partner programme — territory, technology, marketing and long-term growth.", thumb: "https://img.youtube.com/vi/B8PyJmRqx00/maxresdefault.jpg" },
+  { id: "XtunCRx-1vQ", title: "Future of Smart School Healthcare in India", type: "Healthcare", desc: "A closer look at how NexAILab & HealMe bring preventive healthcare and future skills together for schools.", thumb: "https://img.youtube.com/vi/XtunCRx-1vQ/maxresdefault.jpg" },
+  { id: "qrVidGDFsgM", title: "News Media Coverage", type: "News", desc: "Truvynex Private Limited featured in the news for its work across healthcare, AI and education.", thumb: "https://img.youtube.com/vi/qrVidGDFsgM/hqdefault.jpg" },
 ];
 
 export const TESTIMONIALS = [
@@ -181,5 +188,56 @@ export const GOOGLE_REVIEWS = [
 ];
 
 export const PLANNING_OPTIONS = ["Immediately", "Within 30 Days", "Within 3 Months", "Within 6 Months", "Just Exploring"];
-export const INTEREST_OPTIONS = ["HELP24", "HealMe Micro Clinic", "NexAILab", "Strategic Partner"];
+export const INTEREST_OPTIONS = ["HELP24", "HealMe Micro Clinic", "NexAILab", "Strategic Partner", "General Enquiry"];
 export const INVESTMENT_OPTIONS = ["₹3 Lakhs", "₹5 Lakhs", "₹7 Lakhs", "₹10 Lakhs", "₹15 Lakhs", "₹20 Lakhs", "₹25 Lakhs"];
+export const OCCUPATION_OPTIONS = ["Business Owner", "Doctor", "Hospital", "School Management", "Investor", "Working Professional", "Distributor", "Entrepreneur", "Other"];
+
+export const PROJECTS = [
+  {
+    title: "Healthcare Technology",
+    tag: "Health · Tech",
+    desc: "Cloud-first EMR, e-prescriptions, tele-consultation, diagnostics integration and family health memberships — engineered for the Indian primary-care market.",
+    image: "https://images.pexels.com/photos/7089401/pexels-photo-7089401.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=900&w=1400",
+  },
+  {
+    title: "Digital Healthcare",
+    tag: "HELP24",
+    desc: "A digital front door for households: unlimited tele-consults, discounted diagnostics, pharmacy and preventive care under one membership.",
+    image: "https://images.pexels.com/photos/7768694/pexels-photo-7768694.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=900&w=1400",
+  },
+  {
+    title: "Smart School Healthcare",
+    tag: "HealMe × Schools",
+    desc: "On-campus screening, digital health records for every student and rapid referral pathways — bringing preventive care into every classroom.",
+    image: "https://images.pexels.com/photos/8613089/pexels-photo-8613089.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=900&w=1400",
+  },
+  {
+    title: "Artificial Intelligence",
+    tag: "NexAILab · Applied AI",
+    desc: "Practical AI programmes — computer vision, generative AI, robotics and drone technology — designed for real Indian students and businesses.",
+    image: "https://images.unsplash.com/photo-1655393001768-d946c97d6fd1?w=1400&q=80",
+  },
+  {
+    title: "Education Innovation",
+    tag: "STREAM · Coding · Robotics",
+    desc: "Future-ready curriculum for schools: coding, robotics, drones and STREAM — delivered with trained mentors and hands-on labs.",
+    image: "https://images.pexels.com/photos/8423020/pexels-photo-8423020.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=900&w=1400",
+  },
+  {
+    title: "Future Expansion",
+    tag: "National Roll-out",
+    desc: "A structured expansion plan into 50+ Indian cities via city-level Strategic Working Partners — with exclusive territories and long-term growth.",
+    image: "https://images.pexels.com/photos/17485706/pexels-photo-17485706.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=900&w=1400",
+  },
+];
+
+export const FOUNDER = {
+  name: "The Founder",
+  title: "Founder & Managing Director, TRUVYNEX PRIVATE LIMITED",
+  photo: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=900&q=80&auto=format&fit=crop",
+  paragraphs: [
+    "When we started Truvynex in 2022, our conviction was simple — the next decade of Indian growth will be built not in the metros, but in the tier-2 and tier-3 cities where ambitious business owners are ready to build tomorrow's healthcare, artificial intelligence and education ecosystems.",
+    "Truvynex Private Limited is a technology-driven, Startup India recognised (DPIIT DIPP233112) enterprise. We have spent four years quietly building three flagship brands — HELP24, HealMe Micro Clinic and NexAILab — and refining an operating system that our Strategic Working Partners can adopt from day one.",
+    "Our promise to every partner is straightforward: long-term partnership, complete transparency, structured training and a genuinely shared journey. If you're an entrepreneur, healthcare professional, school owner or investor who believes India's next chapter deserves world-class execution — we would love to build it with you.",
+  ],
+};
